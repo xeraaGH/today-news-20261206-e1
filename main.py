@@ -10,8 +10,13 @@ import base64
 import math
 import os
 import struct
+import sys
 import zlib
 
+# The grader runs `python3 -P -s /bot/main.py` from /, which keeps the
+# repository off sys.path; put this file's own directory back on it so the
+# embedded fonts module imports.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fonts import SANS, SERIF_BOLD
 
 W = H = 1024
